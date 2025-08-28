@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>4 in a Row</title>
+    <style>
+        table { border-collapse: collapse; margin: 20px auto;}
+        td { width: 40px; height: 40px; text-align: center; font-size: 24px; border: 1px solid #333; }
+        .pieceX { color: red; }
+        .pieceO { color: blue; }
+        button { width: 100%; height: 100%; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">4 in a Row - Singleplayer</h2>
+    <div style="text-align:center;">
+        <form action="/reset" method="get">
+            <button type="submit">Reset Game</button>
+        </form>
+        <p>{{ message }}</p>
+        {% if not game_over %}
+        <table>
+            <tr>
+                {% for col in range(board[0]|length) %}
+                <td>
+                    <form action="/move/{{ col }}">
+                        <button type="submit">▼</button>
+                    </form>
+                </td>
+                {% endfor %}
+            </tr>
+            {% for row in board %}
+            <tr>
+                {% for cell in row %}
+                <td>
+                    {% if cell == "X" %}
+                        <span class="pieceX">X</span>
+                    {% elif cell == "O" %}
+                        <span class="pieceO">O</span>
+                    {% else %}
+                        &nbsp;
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <h3>Game Over</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
